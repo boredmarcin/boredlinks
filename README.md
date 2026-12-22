@@ -28,8 +28,8 @@ Self-hosted, single-user: only the owner creates links, recipients open them wit
 
 ## Install
 
-1. Run `bin/package.sh`. It builds `dist/domena/`: `public_html/` is the web root, and `src/`, `pages/`, `lang/`, `bin/` go **next to it**, outside the web root. Without a shell, copy the folders by hand in the same layout (`public/` becomes the web root).
-2. Upload it. PHP must be able to write to the folder above the web root: it creates `config.php` and `data/` there.
+1. Download the zip from the [latest release](https://github.com/boredmarcin/boredlinks/releases/latest) and unpack it. `public_html/` is the web root, and `src/`, `pages/`, `lang/`, `bin/` go **next to it**, outside the web root. To build the same folder from source, run `bin/package.sh` (it ends up in `dist/domena/`).
+2. Upload everything, including the hidden file `public_html/.htaccess`. PHP must be able to write to the folder above the web root: it creates `config.php` and `data/` there.
 3. Open the site and set your password (at least 12 characters). This form exists only until `config.php` is created, so do it right after uploading. With shell access you can run `php bin/setup.php` instead.
 4. Optional: a cron job for `php bin/cleanup.php` (hourly is enough) removes expired messages. They are also removed whenever a message is created or opened.
 
